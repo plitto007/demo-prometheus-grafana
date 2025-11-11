@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s # Tần suất scrape
+
+scrape_configs:
+  - job_name: 'prometheus'
+    # Scrape chính nó (Prometheus)
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'nodejs-app'
+    # Scrape service Node.js của chúng ta
+    # 'nodejs-app' là tên service trong Docker Compose
+    # 8080 là port mà Node.js expose
+    static_configs:
+      - targets: ['192.168.1.52:8080'] #TODO: CHANGE TO IP OF NODEJS SERVICE
